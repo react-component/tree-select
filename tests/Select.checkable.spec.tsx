@@ -1,12 +1,16 @@
 /* eslint-disable no-undef, react/no-multi-comp, max-classes-per-file */
+import { KeyCode } from '@rc-component/util';
 import { fireEvent, render } from '@testing-library/react';
 import React from 'react';
 import TreeSelect, { SHOW_ALL, SHOW_PARENT, TreeNode } from '../src';
 import {
   clearAll,
   clearSelection,
+  getInput,
   getSelectionText,
   getSelections,
+  keyDown,
+  keyUp,
   search,
   selectNode,
   triggerOpen,
@@ -918,5 +922,42 @@ describe('TreeSelect.checkable', () => {
     );
 
     expect(document.querySelector('.little')).toBeTruthy();
+  });
+
+  it('should not check disableCheckbox or checkable=false node with Enter key', () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      <TreeSelect
+        treeCheckable
+        open
+        onChange={onChange}
+        treeData={[
+          { value: 'no-checkbox', title: 'No Checkbox', disableCheckbox: true },
+          { value: 'uncheckable', title: 'Uncheckable', checkable: false },
+          { value: 'normal', title: 'Normal' },
+        ]}
+      />,
+    );
+
+    const input = getInput(container);
+
+    // First node (disableCheckbox: true) is active on open
+    keyDown(input, KeyCode.ENTER);
+    keyUp(input, KeyCode.ENTER);
+    expect(onChange).not.toHaveBeenCalled();
+
+    // Move to second node (checkable: false)
+    keyDown(input, KeyCode.DOWN);
+    keyUp(input, KeyCode.DOWN);
+    keyDown(input, KeyCode.ENTER);
+    keyUp(input, KeyCode.ENTER);
+    expect(onChange).not.toHaveBeenCalled();
+
+    // Move to third node (normal checkable node)
+    keyDown(input, KeyCode.DOWN);
+    keyUp(input, KeyCode.DOWN);
+    keyDown(input, KeyCode.ENTER);
+    keyUp(input, KeyCode.ENTER);
+    expect(onChange).toHaveBeenCalledWith(['normal'], ['Normal'], expect.anything());
   });
 });
