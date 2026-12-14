@@ -124,6 +124,45 @@ describe('TreeSelect.basic', () => {
       expect(container.firstChild).toMatchSnapshot();
     });
 
+    it('preserves existing children in treeDataSimpleMode without mutating them', () => {
+      const children = [{ value: 'existing', title: 'Existing' }];
+      Object.freeze(children);
+
+      render(
+        <TreeSelect
+          treeData={[
+            { id: 'parent', value: 'parent', title: 'Parent', children },
+            { id: 'child', pId: 'parent', value: 'child', title: 'Child' },
+          ]}
+          treeDataSimpleMode
+          treeDefaultExpandAll
+          open
+        />,
+      );
+
+      expect(getVisibleTreeNodes().map(node => node.textContent)).toEqual([
+        'Parent',
+        'Existing',
+        'Child',
+      ]);
+    });
+
+    it('preserves holes in sparse children in treeDataSimpleMode', () => {
+      const children = [{ value: 'child', title: 'Child' }];
+      children.length = 2;
+
+      render(
+        <TreeSelect
+          treeData={[{ id: 'parent', value: 'parent', title: 'Parent', children }]}
+          treeDataSimpleMode
+          treeDefaultExpandAll
+          open
+        />,
+      );
+
+      expect(getVisibleTreeNodes().map(node => node.textContent)).toEqual(['Parent', 'Child']);
+    });
+
     it('renders treeDataSimpleMode correctly', () => {
       const { container } = render(
         <div>
