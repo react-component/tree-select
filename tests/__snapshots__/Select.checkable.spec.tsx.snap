@@ -101,7 +101,7 @@ exports[`TreeSelect.checkable uncheck remove by selector not treeCheckStrictly 1
   </div>
   <div
     class="rc-tree-select-dropdown rc-tree-select-dropdown-placement-bottomLeft"
-    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; box-sizing: border-box;"
+    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; right: auto; bottom: auto; box-sizing: border-box;"
   >
     <div>
       <div>
@@ -135,7 +135,7 @@ exports[`TreeSelect.checkable uncheck remove by selector not treeCheckStrictly 1
           >
             <div
               class="rc-tree-select-tree-list-holder"
-              style="max-height: 200px; overflow-y: auto;"
+              style="max-height: 200px; overflow-y: auto; overflow-anchor: none;"
             >
               <div>
                 <div
@@ -314,7 +314,7 @@ exports[`TreeSelect.checkable uncheck remove by selector not treeCheckStrictly 2
   </div>
   <div
     class="rc-tree-select-dropdown rc-tree-select-dropdown-placement-bottomLeft"
-    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; box-sizing: border-box;"
+    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; right: auto; bottom: auto; box-sizing: border-box;"
   >
     <div>
       <div>
@@ -348,7 +348,7 @@ exports[`TreeSelect.checkable uncheck remove by selector not treeCheckStrictly 2
           >
             <div
               class="rc-tree-select-tree-list-holder"
-              style="max-height: 200px; overflow-y: auto;"
+              style="max-height: 200px; overflow-y: auto; overflow-anchor: none;"
             >
               <div>
                 <div
@@ -588,7 +588,7 @@ exports[`TreeSelect.checkable uncheck remove by tree check 1`] = `
   </div>
   <div
     class="rc-tree-select-dropdown rc-tree-select-dropdown-placement-bottomLeft"
-    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; box-sizing: border-box;"
+    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; right: auto; bottom: auto; box-sizing: border-box;"
   >
     <div>
       <div>
@@ -622,7 +622,7 @@ exports[`TreeSelect.checkable uncheck remove by tree check 1`] = `
           >
             <div
               class="rc-tree-select-tree-list-holder"
-              style="max-height: 200px; overflow-y: auto;"
+              style="max-height: 200px; overflow-y: auto; overflow-anchor: none;"
             >
               <div>
                 <div
@@ -801,7 +801,7 @@ exports[`TreeSelect.checkable uncheck remove by tree check 2`] = `
   </div>
   <div
     class="rc-tree-select-dropdown rc-tree-select-dropdown-placement-bottomLeft"
-    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; box-sizing: border-box;"
+    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; right: auto; bottom: auto; box-sizing: border-box;"
   >
     <div>
       <div>
@@ -835,7 +835,7 @@ exports[`TreeSelect.checkable uncheck remove by tree check 2`] = `
           >
             <div
               class="rc-tree-select-tree-list-holder"
-              style="max-height: 200px; overflow-y: auto;"
+              style="max-height: 200px; overflow-y: auto; overflow-anchor: none;"
             >
               <div>
                 <div

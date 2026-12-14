@@ -720,12 +720,12 @@ describe('TreeSelect.basic', () => {
       },
     };
     const customStyles = {
-      prefix: { color: 'green' },
-      input: { color: 'blue' },
-      suffix: { color: 'yellow' },
+      prefix: { color: 'rgb(0, 128, 0)' },
+      input: { color: 'rgb(0, 0, 255)' },
+      suffix: { color: 'rgb(255, 255, 0)' },
       popup: {
-        item: { color: 'black' },
-        itemTitle: { color: 'purple' },
+        item: { color: 'rgb(0, 0, 0)' },
+        itemTitle: { color: 'rgb(128, 0, 128)' },
       },
     };
     const { container } = render(

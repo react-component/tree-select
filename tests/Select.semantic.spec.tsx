@@ -34,8 +34,8 @@ describe('TreeSelect.semantic', () => {
     };
 
     const styles = {
-      prefix: { color: 'red' },
-      suffix: { color: 'blue' },
+      prefix: { color: 'rgb(255, 0, 0)' },
+      suffix: { color: 'rgb(0, 0, 255)' },
       input: { backgroundColor: 'yellow' },
       clear: { fontSize: '14px' },
       placeholder: { fontStyle: 'italic' },
@@ -87,13 +87,13 @@ describe('TreeSelect.semantic', () => {
     };
 
     const styles = {
-      prefix: { color: 'red' },
-      suffix: { color: 'blue' },
+      prefix: { color: 'rgb(255, 0, 0)' },
+      suffix: { color: 'rgb(0, 0, 255)' },
       content: { fontWeight: 'bold' },
       clear: { fontSize: '14px' },
       item: { border: '1px solid green' },
       itemContent: { padding: '4px' },
-      itemRemove: { color: 'orange' },
+      itemRemove: { color: 'rgb(255, 165, 0)' },
     };
 
     const { container } = render(
