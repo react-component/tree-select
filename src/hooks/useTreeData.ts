@@ -11,7 +11,7 @@ function buildTreeStructure(nodes: DataNode[], config: SimpleModeConfig): DataNo
     const nodeKey = node[id];
     const clonedNode = { ...node, key: node.key || nodeKey };
     if (Array.isArray(node.children)) {
-      clonedNode.children = [...node.children];
+      clonedNode.children = node.children.slice();
     }
     nodeMap.set(nodeKey, clonedNode);
   });

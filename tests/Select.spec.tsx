@@ -147,6 +147,22 @@ describe('TreeSelect.basic', () => {
       ]);
     });
 
+    it('preserves holes in sparse children in treeDataSimpleMode', () => {
+      const children = [{ value: 'child', title: 'Child' }];
+      children.length = 2;
+
+      render(
+        <TreeSelect
+          treeData={[{ id: 'parent', value: 'parent', title: 'Parent', children }]}
+          treeDataSimpleMode
+          treeDefaultExpandAll
+          open
+        />,
+      );
+
+      expect(getVisibleTreeNodes().map(node => node.textContent)).toEqual(['Parent', 'Child']);
+    });
+
     it('renders treeDataSimpleMode correctly', () => {
       const { container } = render(
         <div>
