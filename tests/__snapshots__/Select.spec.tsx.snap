@@ -161,7 +161,7 @@ exports[`TreeSelect.basic render renders tree correctly 1`] = `
   </div>
   <div
     class="rc-tree-select-dropdown awesome rc-tree-select-dropdown-placement-bottomLeft"
-    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; box-sizing: border-box; width: 300px;"
+    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; right: auto; bottom: auto; box-sizing: border-box; width: 300px;"
   >
     <div>
       <div>
@@ -195,7 +195,7 @@ exports[`TreeSelect.basic render renders tree correctly 1`] = `
           >
             <div
               class="rc-tree-select-tree-list-holder"
-              style="max-height: 200px; overflow-y: auto;"
+              style="max-height: 200px; overflow-y: auto; overflow-anchor: none;"
             >
               <div>
                 <div
@@ -395,7 +395,7 @@ exports[`TreeSelect.basic render renders treeDataSimpleMode correctly 1`] = `
   </div>
   <div
     class="rc-tree-select-dropdown rc-tree-select-dropdown-placement-bottomLeft"
-    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; box-sizing: border-box;"
+    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; right: auto; bottom: auto; box-sizing: border-box;"
   >
     <div>
       <div>
@@ -429,7 +429,7 @@ exports[`TreeSelect.basic render renders treeDataSimpleMode correctly 1`] = `
           >
             <div
               class="rc-tree-select-tree-list-holder"
-              style="max-height: 200px; overflow-y: auto;"
+              style="max-height: 200px; overflow-y: auto; overflow-anchor: none;"
             >
               <div>
                 <div
@@ -539,7 +539,7 @@ exports[`TreeSelect.basic search nodes check tree changed by filter 1`] = `
   </div>
   <div
     class="rc-tree-select-dropdown rc-tree-select-dropdown-placement-bottomLeft"
-    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; box-sizing: border-box;"
+    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; right: auto; bottom: auto; box-sizing: border-box;"
   >
     <div>
       <div>
@@ -573,7 +573,7 @@ exports[`TreeSelect.basic search nodes check tree changed by filter 1`] = `
           >
             <div
               class="rc-tree-select-tree-list-holder"
-              style="max-height: 200px; overflow-y: auto;"
+              style="max-height: 200px; overflow-y: auto; overflow-anchor: none;"
             >
               <div>
                 <div
@@ -649,7 +649,7 @@ exports[`TreeSelect.basic search nodes check tree changed by filter 2`] = `
   </div>
   <div
     class="rc-tree-select-dropdown rc-tree-select-dropdown-placement-bottomLeft"
-    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; box-sizing: border-box;"
+    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; right: auto; bottom: auto; box-sizing: border-box;"
   >
     <div>
       <div>
@@ -683,7 +683,7 @@ exports[`TreeSelect.basic search nodes check tree changed by filter 2`] = `
           >
             <div
               class="rc-tree-select-tree-list-holder"
-              style="max-height: 200px; overflow-y: auto;"
+              style="max-height: 200px; overflow-y: auto; overflow-anchor: none;"
             >
               <div>
                 <div
@@ -788,7 +788,7 @@ exports[`TreeSelect.basic search nodes filter node but not remove then 1`] = `
   </div>
   <div
     class="rc-tree-select-dropdown rc-tree-select-dropdown-placement-bottomLeft"
-    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; box-sizing: border-box;"
+    style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; right: auto; bottom: auto; box-sizing: border-box;"
   >
     <div>
       <div>
@@ -822,7 +822,7 @@ exports[`TreeSelect.basic search nodes filter node but not remove then 1`] = `
           >
             <div
               class="rc-tree-select-tree-list-holder"
-              style="max-height: 200px; overflow-y: auto;"
+              style="max-height: 200px; overflow-y: auto; overflow-anchor: none;"
             >
               <div>
                 <div
