@@ -57,8 +57,14 @@ describe('TreeSelect.scrollTo', () => {
     triggerOpen(container);
     search(container, 'no-match-node');
 
+    // Clear calls recorded during open / search
+    mockScrollTo.mockClear();
+
     expect(() => ref.current.scrollTo()).not.toThrow();
     expect(() => ref.current.scrollTo(100)).not.toThrow();
     expect(() => ref.current.scrollTo({ key: 'x' })).not.toThrow();
+
+    // Tree is not rendered, nothing should be forwarded
+    expect(mockScrollTo).not.toHaveBeenCalled();
   });
 });
