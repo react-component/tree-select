@@ -261,7 +261,8 @@ const OptionList: React.ForwardRefRenderFunction<ReviseRefOptionListProps> = (_,
     };
 
     // single mode active first checked node
-    const nextActiveKey = !multiple && checkedKeys.length && !searchValue ? checkedKeys[0] : getFirstNode();
+    const nextActiveKey =
+      !multiple && checkedKeys.length && !searchValue ? checkedKeys[0] : getFirstNode();
 
     setActiveKey(nextActiveKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -269,7 +270,11 @@ const OptionList: React.ForwardRefRenderFunction<ReviseRefOptionListProps> = (_,
 
   // ========================= Keyboard =========================
   React.useImperativeHandle(ref, () => ({
-    scrollTo: treeRef.current?.scrollTo,
+    // Keep `scrollTo` callable even when the tree is not rendered (e.g. empty
+    // data or a search with no match). Forward to the tree when it is mounted.
+    scrollTo: args => {
+      treeRef.current?.scrollTo?.(args);
+    },
     onKeyDown: event => {
       const { which } = event;
       switch (which) {
