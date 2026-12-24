@@ -288,7 +288,7 @@ const OptionList: React.ForwardRefRenderFunction<ReviseRefOptionListProps> = (_,
             const { selectable, value, disabled } = activeEntity?.node || {};
             if (selectable !== false && !disabled && !isNodeDisabled) {
               onInternalSelect(null, {
-                node: { key: activeKey },
+                node: { ...activeEntity.node, key: activeKey },
                 selected: !checkedKeys.includes(value),
               });
             }
