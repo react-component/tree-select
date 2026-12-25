@@ -15,8 +15,6 @@ const useCheckedKeys = (
     const checkedKeys = extractValues(rawLabeledValues);
     const halfCheckedKeys = extractValues(rawHalfCheckedValues);
 
-    const missingValues = checkedKeys.filter(key => !keyEntities[key as SafeKey]);
-
     let finalCheckedKeys = checkedKeys;
     let finalHalfCheckedKeys = halfCheckedKeys;
 
@@ -26,7 +24,9 @@ const useCheckedKeys = (
       finalHalfCheckedKeys = conductResult.halfCheckedKeys;
     }
 
-    return [Array.from(new Set([...missingValues, ...finalCheckedKeys])), finalHalfCheckedKeys];
+    // Conduction drops the values which are not in the tree, so start from the origin values.
+    // This also keeps the order when their nodes are loaded later.
+    return [Array.from(new Set([...checkedKeys, ...finalCheckedKeys])), finalHalfCheckedKeys];
   }, [rawLabeledValues, rawHalfCheckedValues, treeConduction, keyEntities]);
 };
 

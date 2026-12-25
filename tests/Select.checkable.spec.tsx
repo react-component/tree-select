@@ -919,4 +919,67 @@ describe('TreeSelect.checkable', () => {
 
     expect(document.querySelector('.little')).toBeTruthy();
   });
+
+  // https://github.com/ant-design/ant-design/issues/50009
+  describe('keeps the order of values which are not in the tree', () => {
+    const getContents = (container: HTMLElement) =>
+      Array.from(container.querySelectorAll('.rc-tree-select-selection-item-content')).map(
+        item => item.textContent,
+      );
+
+    const treeData = [
+      { title: 'node1', value: '1' },
+      { title: 'node2', value: '2' },
+    ];
+    const loadedTreeData = [
+      { title: 'node1', value: '1', children: [{ title: 'child4', value: '4' }] },
+      { title: 'node2', value: '2' },
+    ];
+
+    it.each([
+      ['treeCheckable', { treeCheckable: true }],
+      ['treeCheckStrictly', { treeCheckable: true, treeCheckStrictly: true }],
+      ['multiple', { multiple: true }],
+    ])('when nodes are loaded later: %s', (_, props) => {
+      const { container, rerender } = render(
+        <TreeSelect
+          {...props}
+          showCheckedStrategy={SHOW_ALL}
+          value={['4', '5']}
+          treeData={treeData}
+        />,
+      );
+      expect(getContents(container)).toEqual(['4', '5']);
+
+      rerender(
+        <TreeSelect
+          {...props}
+          showCheckedStrategy={SHOW_ALL}
+          value={['4', '5']}
+          treeData={loadedTreeData}
+        />,
+      );
+      expect(getContents(container).slice(0, 2)).toEqual(['child4', '5']);
+    });
+
+    it('when checking and unchecking nodes', () => {
+      const onChange = jest.fn();
+      const { container } = render(
+        <TreeSelect
+          open
+          treeCheckable
+          defaultValue={['1', 'missing']}
+          treeData={treeData}
+          onChange={onChange}
+        />,
+      );
+
+      selectNode(1);
+      expect(onChange.mock.calls[0][0]).toEqual(['1', 'missing', '2']);
+      expect(getContents(container)).toEqual(['node1', 'missing', 'node2']);
+
+      selectNode(1);
+      expect(onChange.mock.calls[1][0]).toEqual(['1', 'missing']);
+    });
+  });
 });

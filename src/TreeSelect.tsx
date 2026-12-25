@@ -587,11 +587,14 @@ const TreeSelect = React.forwardRef<BaseSelectRef, TreeSelectProps>((props, ref)
             ));
           }
 
-          // Fill back of keys
-          newRawValues = [
+          // Fill back of keys. Keep the origin order and append the newly conducted ones.
+          const nextValues = new Set<SafeKey>([
             ...missingRawValues,
             ...checkedKeys.map(key => keyEntities[key as SafeKey].node[mergedFieldNames.value]),
-          ];
+          ]);
+          newRawValues = Array.from(
+            new Set([...newRawValues.filter(val => nextValues.has(val)), ...nextValues]),
+          );
         }
         triggerChange(newRawValues, { selected, triggerValue: selectedValue }, source || 'option');
       }
