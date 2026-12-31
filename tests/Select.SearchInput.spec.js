@@ -24,6 +24,30 @@ describe('TreeSelect.SearchInput', () => {
     expect(getInput(container).value).toBeFalsy();
   });
 
+  it('expands matching children when tree data arrives during a search', () => {
+    const data = [
+      { title: 'Folder', value: 'folder', children: [{ title: 'Result', value: 'result' }] },
+    ];
+    const { container, rerender } = render(<TreeSelect open showSearch treeData={[]} />);
+
+    search(container, 'res');
+    rerender(<TreeSelect open showSearch treeData={data} />);
+    expect(container).toHaveTextContent('Result');
+
+    // A second batch should only expand the new branch.
+    fireEvent.click(container.querySelector('.rc-tree-select-tree-switcher'));
+    const more = { title: 'More', value: 'more', children: [{ title: 'Extra', value: 'result2' }] };
+    rerender(<TreeSelect open showSearch treeData={[...data, more]} />);
+    expect(container).not.toHaveTextContent('Result');
+    expect(container).toHaveTextContent('Extra');
+
+    fireEvent.click(container.querySelector('.rc-tree-select-tree-switcher'));
+    expect(container).toHaveTextContent('Result');
+    fireEvent.click(container.querySelector('.rc-tree-select-tree-switcher'));
+    search(container, 'resu');
+    expect(container).toHaveTextContent('Result');
+  });
+
   it('expandedKeys', () => {
     const { container } = render(
       <TreeSelect
