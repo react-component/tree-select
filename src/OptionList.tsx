@@ -132,7 +132,16 @@ const OptionList: React.ForwardRefRenderFunction<ReviseRefOptionListProps> = (_,
 
   // =========================== Keys ===========================
   const [expandedKeys, setExpandedKeys] = React.useState<Key[]>(treeDefaultExpandedKeys);
-  const [searchExpandedKeys, setSearchExpandedKeys] = React.useState<Key[]>(null);
+  const [searchCollapsedKeys, setSearchCollapsedKeys] = React.useState<Set<Key>>();
+
+  // Expand new search results without reopening branches the user collapsed.
+  const searchExpandedKeys = React.useMemo(() => {
+    if (!searchValue) {
+      return null;
+    }
+    const keys = getAllKeys(treeData, fieldNames);
+    return searchCollapsedKeys ? keys.filter(key => !searchCollapsedKeys.has(key)) : keys;
+  }, [searchValue, treeData, fieldNames, searchCollapsedKeys]);
 
   const mergedExpandedKeys = React.useMemo(() => {
     if (treeExpandedKeys) {
@@ -141,9 +150,19 @@ const OptionList: React.ForwardRefRenderFunction<ReviseRefOptionListProps> = (_,
     return searchValue ? searchExpandedKeys : expandedKeys;
   }, [expandedKeys, searchExpandedKeys, treeExpandedKeys, searchValue]);
 
-  const onInternalExpand = (keys: Key[]) => {
+  const onInternalExpand: TreeProps['onExpand'] = (keys, { node, expanded }) => {
     setExpandedKeys(keys);
-    setSearchExpandedKeys(keys);
+    if (searchValue) {
+      setSearchCollapsedKeys(prev => {
+        const next = new Set(prev);
+        if (expanded) {
+          next.delete(node.key);
+        } else {
+          next.add(node.key);
+        }
+        return next;
+      });
+    }
 
     if (onTreeExpand) {
       onTreeExpand(keys);
@@ -160,10 +179,7 @@ const OptionList: React.ForwardRefRenderFunction<ReviseRefOptionListProps> = (_,
   };
 
   React.useEffect(() => {
-    if (searchValue) {
-      setSearchExpandedKeys(getAllKeys(treeData, fieldNames));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    setSearchCollapsedKeys(undefined);
   }, [searchValue]);
 
   // ========================= Disabled =========================
